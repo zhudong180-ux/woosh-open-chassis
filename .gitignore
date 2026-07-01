@@ -1,0 +1,43 @@
+# Byte-compiled / optimized
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# ROS / catkin build artifacts (we only commit the package, not the build)
+build/
+devel/
+.install/
+logs/
+
+# Python packaging
+*.egg-info/
+dist/
+
+# OS
+Thumbs.db
+
+# Temporary / runtime logs
+*.log
+*.jsonl.tmp
+*.pgm.bak
+
+# Don't accidentally commit local maps larger than the canonical one
+maps/*.pgm
+maps/*.png
+
+# Don't commit this repo's own audit notes
+sanitize.py
+*.bak

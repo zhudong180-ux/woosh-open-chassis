@@ -1,0 +1,169 @@
+# TEB Local Planner 参数配置
+# 适配四轮全向移动机器人
+
+# ==================== 基础配置 ====================
+odom_topic: odom                    # 里程计话题名称
+map_frame: odom                     # 地图坐标系
+
+# ==================== 机器人类型定义 ====================
+
+# ==================== 机器人运动能力参数 ====================
+# 速度限制
+max_vel_x: 1.2                      # 最大前进速度（m/s）
+max_vel_x_backwards: 1.2            # 最大后退速度（m/s）
+max_vel_y: 1.2                      # 最大侧向速度（m/s）
+max_vel_theta: 0.4                  # 最大角速度（rad/s）
+
+# 加速度限制
+acc_lim_x: 1.0                      # X方向加速度限制（m/s²）
+acc_lim_y: 1.0                      # Y方向加速度限制（m/s²）
+acc_lim_theta: 0.3                  # 角加速度限制（rad/s²）
+
+# 全向机器人特性
+min_turning_radius: 0.0             # 最小转弯半径（m）- 0表示可原地转向
+wheelbase: 0.5                      # 轴距（m）
+cmd_angle_instead_rotvel: false     # 使用角速度而非角度命令
+is_footprint_dynamic: false         # 足迹是否动态变化
+use_proportional_saturation: false  # 不使用比例饱和
+transform_tolerance: 0.5            # TF变换容差（秒）
+
+# ==================== 轨迹规划参数 ====================
+# 轨迹时间离散化
+teb_autosize: true                  # 自动调整轨迹大小
+dt_ref: 0.25                        # 期望的轨迹时间分辨率（秒）
+dt_hysteresis: 0.1                  # 时间分辨率的滞后范围
+min_samples: 3                      # 最小轨迹采样点数
+max_samples: 500                    # 最大轨迹采样点数
+
+# 全局路径跟随
+global_plan_overwrite_orientation: false    # 不覆盖朝向，充分利用全向自由度
+allow_init_with_backwards_motion: true      # 允许后退初始化
+max_global_plan_lookahead_dist: 3.0         # 全局路径前瞻距离（m）
+global_plan_viapoint_sep: 0.3               # 全局路径中间点间隔（m）
+global_plan_prune_distance: 1.0             # 路径修剪距离（m）
+via_points_ordered: false                   # 中间点无需有序
+exact_arc_length: false                     # 不使用精确弧长计算
+
+# 轨迹初始化
+force_reinit_new_goal_dist: 1.0            # 新目标距离阈值触发重新初始化（m）
+force_reinit_new_goal_angular: 0.5         # 新目标角度阈值触发重新初始化（rad）
+
+# 可行性检查
+feasibility_check_no_poses: 4              # 可行性检查的姿态数量
+feasibility_check_lookahead_distance: -1.0 # 可行性检查前瞻距离
+
+# ==================== 目标容差 ====================
+xy_goal_tolerance: 0.15             # 位置目标容差（m）
+yaw_goal_tolerance: 0.15            # 角度目标容差（rad）
+free_goal_vel: false                # 到达目标时不要求零速度
+complete_global_plan: true          # 尝试完整跟随全局路径
+
+# ==================== 障碍物参数 ====================
+# 障碍物距离
+min_obstacle_dist: 0.5                # 与障碍物的最小期望距离（m）
+inflation_dist: 0.7                   # 障碍物周围的膨胀区域（m）
+dynamic_obstacle_inflation_dist: 0.6  # 动态障碍物膨胀（m）
+
+# 障碍物处理
+include_costmap_obstacles: true             # 包含代价地图中的障碍物
+costmap_obstacles_behind_robot_dist: 1.5    # 考虑机器人后方障碍物的距离（m）
+obstacle_poses_affected: 15                 # 受障碍物影响的轨迹姿态数量
+
+# 动态障碍物
+include_dynamic_obstacles: false    # 不包含动态障碍物（如需要可开启）
+legacy_obstacle_association: false  # 使用新的障碍物关联方法
+
+# 障碍物关联
+obstacle_association_force_inclusion_factor: 1.5
+obstacle_association_cutoff_factor: 5.0
+
+# 代价地图转换
+costmap_converter_plugin: ""        # 代价地图转换插件
+costmap_converter_spin_thread: true
+costmap_converter_rate: 5
+
+# 障碍物速度限制（接近障碍物时减速）
+obstacle_proximity_ratio_max_vel: 0.6      # 根据障碍物距离缩放速度的比例
+obstacle_proximity_lower_bound: 0.25       # 距离下界（m）
+obstacle_proximity_upper_bound: 0.7        # 距离上界（m）
+
+# ==================== 优化参数====================
+no_inner_iterations: 4              # 每次外循环中的内部优化迭代次数
+no_outer_iterations: 3              # 外部优化循环次数
+optimization_activate: true         # 激活优化
+optimization_verbose: false         # 不显示优化详细信息
+penalty_epsilon: 0.1                # 为硬约束近似添加的安全边界
+obstacle_cost_exponent: 1.0         # 障碍物代价的指数
+
+# ==================== 权重参数 ====================
+# 速度权重
+weight_max_vel_x: 2.0               # X方向最大速度权重
+weight_max_vel_y: 3.0               # Y方向最大速度权重
+weight_max_vel_theta: 0.3           # 角速度权重
+
+# 加速度权重
+weight_acc_lim_x: 1.0               # X方向加速度限制权重
+weight_acc_lim_y: 1.0               # Y方向加速度限制权重
+weight_acc_lim_theta: 1.0           # 角加速度限制权重
+
+# 运动学约束权重
+weight_kinematics_nh: 1.0           # 非完整运动学权重
+weight_kinematics_forward_drive: 0.0    # 前向驱动权重
+weight_kinematics_turning_radius: 0.0   # 转弯半径权重
+
+# 路径跟随权重
+weight_optimaltime: 1.0             # 最优时间权重（时间最短）
+weight_shortest_path: 0.0           # 最短路径权重（路径最短）
+weight_viapoint: 0.5                # 中间点权重
+
+# 障碍物权重
+weight_obstacle: 80.0                   # 障碍物代价权重
+weight_inflation: 0.3                   # 膨胀区域权重
+weight_dynamic_obstacle: 80.0           # 动态障碍物权重
+weight_dynamic_obstacle_inflation: 0.3  # 动态障碍物膨胀权重
+weight_velocity_obstacle_ratio: 0.0     # 速度-障碍物比例权重
+
+# 旋转方向偏好
+weight_prefer_rotdir: 150.0         # 偏好旋转方向权重
+
+# 自适应权重
+weight_adapt_factor: 2.0            # 权重自适应因子
+
+# ==================== 并行规划 ====================
+enable_homotopy_class_planning: false   # 不启用同伦类规划
+enable_multithreading: true             # 启用多线程
+max_number_classes: 2                   # 同伦类最大数量
+max_number_plans_in_current_class: 1    # 当前类中的最大规划数
+selection_cost_hysteresis: 1.0          # 选择代价滞后
+selection_prefer_initial_plan: 0.95     # 偏好初始规划
+selection_obst_cost_scale: 100.0        # 障碍物代价缩放
+selection_viapoint_cost_scale: 1.0      # 中间点代价缩放
+selection_alternative_time_cost: false  # 不使用备选时间代价
+selection_dropping_probability: 0.0     # 丢弃概率
+
+# ==================== 图规划参数 ====================
+obstacle_keypoint_offset: 0.1                   # 障碍物关键点偏移
+obstacle_heading_threshold: 0.45                # 障碍物朝向阈值（rad）
+roadmap_graph_no_samples: 10                    # 路图采样点数量
+roadmap_graph_area_width: 4.0                   # 路图区域宽度
+roadmap_graph_area_length_scale: 1.0            # 路图区域长度缩放
+h_signature_prescaler: 1                        # H签名预缩放
+h_signature_threshold: 0.1                      # H签名阈值
+switching_blocking_period: 0.0                  # 切换阻塞周期
+viapoints_all_candidates: true                  # 所有候选中间点
+delete_detours_backwards: false                 # 删除后退的绕行
+max_ratio_detours_duration_best_duration: 3.0   # 绕行持续时间比率
+visualize_hc_graph: true                        # 可视化同伦类图
+visualize_with_time_as_z_axis_scale: 0.0        # 时间Z轴缩放
+
+# ==================== 恢复行为参数 ====================
+shrink_horizon_backup: true             # 启用收缩地平线备份
+shrink_horizon_min_duration: 10.0       # 收缩地平线最小持续时间
+oscillation_recovery: true              # 启用振荡恢复
+oscillation_v_eps: 0.1                  # 线速度振荡阈值
+oscillation_omega_eps: 0.1              # 角速度振荡阈值
+oscillation_recovery_min_duration: 10.0 # 振荡恢复最小持续时间
+oscillation_filter_duration: 10.0       # 振荡过滤持续时间
+
+# ==================== 调试与可视化 ====================
+publish_feedback: false                 # 不发布反馈

@@ -1,0 +1,131 @@
+shutdown_costmaps: false
+
+controller_frequency: 12.0
+controller_patience: 3.0
+
+planner_frequency: 1.0
+planner_patience: 5.0
+
+oscillation_timeout: 10.0
+oscillation_distance: 0.2
+
+conservative_reset_dist: 1.0
+custom_path_goal_dist: 2.5
+step_control_speed_x: 0.2 #位置模式的直行速度
+step_control_speed_z: 0.3 #位置模式的旋转速度
+use_speed_control: true #使用精度控制
+save_carmen_file_if_no_exist: false #在没有文件的情况下，是否需要自动生存新的文件
+plan_back_dist: 2.0 #模糊停车２个车身距离
+nav_mode: 1   # 0 模糊壁障，1，精准避让导航， 2，停等导航 ，3 超时等待壁障
+waiting_timeout: 2.0 # -1 表示不等待 ，>0 超时时间
+update_path_real_time: true #非停等模式下，是否实时更新路径
+clearable_layers: ['obstacle_layer','range_sensor_layer','depthcamera_layer','[OEM tof layer]']
+reset_distance: 3.0 # 距离机器人半径几米的区域之外的障碍在恢复代价地图为静态地图时候将被清除。
+curve_knee_scale: 100.0
+guide_dist: 0.2 #精度部署调整点离精度的目标点的距离
+
+#Global planner
+base_global_planner: [OEM global planner]/NavfnROS #global_planner/GlobalPlanner navfn/NavfnROS carrot_planner/CarrotPlanner
+NavfnROS:
+  visualize_potential: false    #Publish potential for rviz as pointcloud2, not really helpful, default false
+  allow_unknown: false          #Specifies whether or not to allow navfn to create plans that traverse unknown space, default true
+                                #Needs to have track_unknown_space: true in the obstacle / voxel layer (in costmap_commons_param) to work
+  planner_window_x: 0.0         #Specifies the x size of an optional window to restrict the planner to, default 0.0
+  planner_window_y: 0.0         #Specifies the y size of an optional window to restrict the planner to, default 0.0
+
+  default_tolerance: 0.03        #If the goal is in an obstacle, the planer will plan to the nearest point in the radius of default_tolerance, default 0.0
+                                #The area is always searched, so could be slow for big values
+                                
+  use_softgui: true
+  allow_avoid: true #允许避障，当软引导线上有障碍物时
+  move_cost: 60  # A index to control the robot moving on line.
+  valid_inflation_distance: 2.0 #changenalble
+  use_forbiden_map: false # true will used forbiden map to force the robot move on first_plan road
+  inflation_move_cost_index : 5.0 # range = 0.0 ~ n, this index mean the move cost of one step on obstacle inflation
+  near_goal_distance: 0.3  # when the distance between start and goal is smaller than this value, global planner will use heuristic strategy to search
+  robot_radius_scale: 1.2 #引导线1.2倍车宽
+  costmap_index: 1.0 # range = 0.0 ~ 1.0, narrow floor choose 0.1, wide floor choose 1.0
+
+  search_forward_step: 15 # step number forward robot's position when searching for obstacle in front of the robot
+  path_smooth_index: 18.0 # index for path smoother, range choose(9.0,18.0,27.0), the larger number, the better smooth effect
+
+  near_road_distance: 12.0 # if the distance between start/goal point and soft guide road are smaller than this distance in nav_mode =1, the soft guide navigator will be the planner
+
+#Local planner
+base_local_planner:  [OEM local planner]/ODWAPlannerROS #RCPlannerROS#[OEM identifier]/TebLocalPlannerROS #
+ODWAPlannerROS:
+
+  #Robot Configuration Parameters
+  min_vel_x: -1.2 #后退最大速度
+  max_vel_x: 1.2 #前进最大速度
+  acc_lim_x: 0.3 #正加速度
+  neg_acc_lim_x: 0.6 #负的线加速度（减速度）,减速度要尽量大一些，避免出现错过目标点
+  min_start_x: 0.3 #直线最小起步速度，如果太小，有可能导致速度起不来
+
+  min_rot_vel: 0.0
+  max_rot_vel: 0.8 #导航时最大角速度
+  acc_lim_theta: 0.35 #导航转弯的正加速度
+  neg_acc_lim_theta: 0.4 #负的角加速度（减速度）,减速度要尽量大一些，避免出现错过目标点
+
+  min_trans_vel: -0.35
+  max_trans_vel: 1.5  #自旋角速度
+  acc_limit_trans: 0.35 #影响旋转的起停速度,旋转起停加速度
+
+
+  #Goal Tolerance Parameters
+  xy_goal_tolerance: 0.1 #纯导航到达允许的误差，位置误差
+  yaw_goal_tolerance: 0.05 #纯导航到达允许的误差，角度朝向误差
+
+  #Minimum velocity for the robot to be considered not stop
+  trans_stopped_vel: 0.1
+  rot_stopped_vel: 0.1
+
+  #Stopped limit acc
+  acc_stopped_trans: 1.5 #刹车线加速度
+  acc_stopped_rot: 1.0 #刹车角加速度
+
+  #Forward Simulation Parameters
+  sim_time: 2.0
+  vx_samples: 10
+  vth_samples: 20
+  sim_granularity: 0.05 #仿真线间隔尺寸，决定了仿真的路线长度及计算速度，越大越长
+  angular_sim_granularity: 0.1 #仿真角度间隔尺寸，决定了仿真的路线长度及计算速度，越大越宽
+  sampling_distance: 0.0 #采用距离，距离越大，导航走直行不会摇摆，但在通道大角度拐弯越差；
+
+  #Trajectory Scoring Parameters
+  path_distance_bias: 4.0
+  goal_distance_bias: 1.4
+  occdist_scale: 0.2  #越大，导航在通过窄通道越保守（速度越低），反之越激进
+  forward_point_distance: 0.25
+  scaling_speed: 0.25
+  max_scaling_factor: 0.2
+  cheat_factor: 1.0
+
+  #Oscillation Prevention Parameters
+  oscillation_reset_dist: 0.05
+  oscillation_reset_angle: 0.2
+
+  #wooshRobo
+  cost_scaling_factor: 10.0
+  dist1: 0.05
+  dist2: 0.4
+  scale_v: 10.0
+  robot_radius_scale: 0.95 #避障的通道宽度
+  stop_wating_distance: 0.6
+  guide_dist: 0.2 #精度部署调整点离精度的目标点的距离
+  #curve_knee_scale: 0.5
+
+  
+  use_local_navfn: false
+  init_padding_x: 0.015
+  turn_padding_x: 0.05       #机器人在odwa导航过程中，与路径方向的姿态偏差过大时，满足旋转padding区域内没有障碍物再进行减速停止旋转矫正。
+  forward_padding_x: 0.01     #
+  dircfg: false                #导航方向,true:沿着路经方向走，不管是车头还是车尾；false：根据策略选择前进还是后退导航
+
+  #For debug
+  publish_traj_pc: false
+  publish_cost_grid_pc: false
+
+  #Others
+  safety_dist: 0.1
+  vy_samples: 1

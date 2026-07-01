@@ -1,0 +1,26 @@
+global_costmap:
+  #Coordinate frame and tf params
+  global_frame: /map
+  robot_base_frame: base_footprint
+  transform_tolerance: 0.5
+  
+  #Rate params
+  update_frequency: 1.5
+  publish_frequency: 0.5
+  
+  #Feature params
+  track_unknown_space: true #set unknow space value true: 255 false: 0
+  
+  #Map management parameters
+  static_map: true
+  
+  plugins:
+    - {name: static_layer, type: "costmap_2d::StaticLayer"}
+    #- {name: dynamic_layer, type: "costmap_2d::StaticLayer"}
+    - {name: keepout_layer, type: "costmap_2d::StaticLayer"}
+    - {name: obstacle_layer,  type: "costmap_2d::ObstacleLayer"}
+    #- {name: depthcamera_layer,  type: "costmap_2d::DepthCameraLayer"}
+    #- {name: range_sensor_layer,  type: "costmap_2d::RangeSensorLayer"}
+    - {name: [OEM tof layer], type: "costmap_2d::[OEM tof layer]"}
+    - {name: inflation_layer,   type: "costmap_2d::InflationLayer"}
+    - {name: [OEM narrow layer], type: "costmap_2d::[OEM narrow layer]"} #narrow_layer层需要放在最后

@@ -1,0 +1,169 @@
+Panels:
+  - Class: rviz/Displays
+    Help Height: 78
+    Name: Displays
+    Property Tree Widget:
+      Expanded:
+        - /Global Options1
+      Splitter Ratio: 0.5
+    Tree Height: 600
+  - Class: rviz/Selection
+    Name: Selection
+  - Class: rviz/Tool Properties
+    Expanded:
+      - /2D Pose Estimate1
+      - /2D Nav Goal1
+    Name: Tool Properties
+    Splitter Ratio: 0.588679016828537
+  - Class: rviz/Views
+    Expanded:
+      - /Current View1
+    Name: Views
+    Splitter Ratio: 0.5
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Alpha: 0.7
+      Cell Size: 1
+      Class: rviz/Grid
+      Color: 160; 160; 164
+      Enabled: true
+      Name: Grid (my_map)
+      Plane Cell Count: 20
+      Reference Frame: <Fixed Frame>
+    - Alpha: 0.5
+      Class: rviz/Map
+      Color Scheme: map
+      Draw Behind: false
+      Enabled: true
+      Name: /my_static_map
+      Topic: /my_static_map
+      Use Timestamp: false
+    - Alpha: 0.5
+      Class: rviz/Map
+      Color Scheme: costmap
+      Draw Behind: false
+      Enabled: true
+      Name: /my_move_base/global_costmap/costmap
+      Topic: /my_move_base/global_costmap/costmap
+      Use Timestamp: false
+    - Alpha: 0.5
+      Class: rviz/Map
+      Color Scheme: costmap
+      Draw Behind: true
+      Enabled: true
+      Name: /my_move_base/local_costmap/costmap
+      Topic: /my_move_base/local_costmap/costmap
+      Use Timestamp: false
+    - Alpha: 1
+      Class: rviz/LaserScan
+      Color: 255; 0; 0
+      Enabled: true
+      Name: /scan
+      Size (Pixels): 3
+      Style: Points
+      Topic: /scan
+    - Alpha: 1
+      Arrow Size: 0.05
+      Class: rviz/Pose
+      Color: 255; 25; 0
+      Enabled: true
+      Head Length: 0.07
+      Head Radius: 0.03
+      Length: 0.23
+      Name: /my_amcl_pose
+      Shaft Length: 0.15
+      Shaft Radius: 0.01
+      Shape: Arrow
+      Topic: /my_amcl_pose
+    - Alpha: 1
+      Buffer Length: 1
+      Class: rviz/Path
+      Color: 25; 255; 0
+      Enabled: true
+      Head Diameter: 0.1
+      Head Length: 0.1
+      Length: 0.3
+      Line Style: Lines
+      Name: /my_move_base/NavfnROS/plan
+      Offset: 0
+      Pose Color: 255; 85; 255
+      Pose Style: None
+      Radius: 0.03
+      Shaft Diameter: 0.02
+      Shaft Length: 0.15
+      Topic: /my_move_base/NavfnROS/plan
+      Unreliable: false
+      Value: true
+    - Alpha: 1
+      Buffer Length: 1
+      Class: rviz/Path
+      Color: 0; 255; 0
+      Enabled: true
+      Head Diameter: 0.04
+      Head Length: 0.05
+      Length: 0.3
+      Line Style: Lines
+      Name: /my_move_base/DWAPlannerROS/local_plan
+      Offset: 0
+      Pose Color: 255; 85; 255
+      Pose Style: None
+      Radius: 0.015
+      Shaft Diameter: 0.01
+      Shaft Length: 0.1
+      Topic: /my_move_base/DWAPlannerROS/local_plan
+      Unreliable: false
+      Value: true
+    - Alpha: 1
+      Class: rviz/TF
+      Enabled: true
+      Name: TF
+      Show Arrows: true
+      Tree:
+        {}
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Default Light: true
+    Fixed Frame: my_map
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz/Interact
+    - Class: rviz/MoveCamera
+    - Class: rviz/Select
+    - Class: rviz/FocusCamera
+    - Class: rviz/Measure
+    - Class: rviz/SetInitialPose
+      Theta std deviation: 0.05
+      Topic: /initialpose
+      X std deviation: 0.05
+      Y std deviation: 0.05
+    - Class: rviz/SetGoal
+      Topic: /move_base_simple/goal
+  Value: true
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Distance: 6
+      Enable Stereo Rendering:
+        Stereo Eye Separation: 0.05999999865889549
+        Stereo Focal Distance: 1
+        Swap Stereo Eyes: false
+        Value: false
+      Focal Point:
+        X: 9.8
+        Y: 2.2
+        Z: 0
+      Name: Current View
+      Near Clip Distance: 0.009999999776482582
+      Pitch: 0.7853981633974483
+      Target Frame: <Fixed Frame>
+      Value: Orbit (rviz)
+      Yaw: 0.7853981633974483
+    Saved: ~
+Window Geometry:
+  Height: 900
+  Width: 1440
+  X: 0
+  Y: 25

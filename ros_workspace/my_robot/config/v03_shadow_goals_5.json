@@ -1,0 +1,11 @@
+{
+  "description": "V0.3-3 five-goal shadow navigation sample for /my_move_base. Verify these map coordinates against the current AMCL pose before real bridge enable.",
+  "frame_id": "my_map",
+  "goals": [
+    {"label": "A", "x": 10.2, "y": 2.65, "yaw": -1.309},
+    {"label": "B", "x": 9.55, "y": 3.1, "yaw": -1.309},
+    {"label": "C", "x": 9.15, "y": 2.65, "yaw": -1.309},
+    {"label": "D", "x": 8.8, "y": 3.1, "yaw": -1.309},
+    {"label": "E", "x": 8.5, "y": 2.65, "yaw": -1.309}
+  ]
+}
