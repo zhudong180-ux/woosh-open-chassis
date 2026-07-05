@@ -34,6 +34,10 @@ velocity bridge → real closed-loop navigation → safety audits.
 - **Reproducible audit trail**: every phase (V0.2 AMCL → V0.3 shadow
   → V0.4 safety bridge → P0-1/P0-2/P1-1/P1-2/P1-3/P2) has its own
   workflow + validation document.
+- **Six-section business brief** (`docs/business/six_section_brief.{docx,md}`):
+  业务需求 / 数据形态 / 方案算法 / 关键实现 / 指标效果 / 复盘 — written for
+  recruiters and project stakeholders, sanitized to remove OEM-sensitive
+  identifiers.
 
 ## Architecture
 
@@ -101,6 +105,7 @@ woosh-main/
 │   ├── validation/                   ← 12 finalized validation reports
 │   ├── status/                       ← phase status snapshots
 │   ├── research/                     ← 6 research papers (raw + curated)
+│   ├── business/                     ← six-section business brief (Word + MD)
 │   └── reverse_engineering/
 │       └── [OEM]_chassis_software_architecture.md   ← sanitized
 ├── reference/
