@@ -80,7 +80,7 @@ ROS1 NOETIC · 移动机器人 · 逆向工程
 
 1.1 直接的业务动机(为什么非做不可)
 
-原厂栈把整套定位/规划逻辑封装在 [OEM identifier]* 私有包里([OEM localization]、[OEM move_base]、[OEM global planner]、[OEM ODWA planner] 等),并配合私有 costmap 层([OEM tof layer] / [OEM narrow layer] / [OEM depthcamera layer] / [OEM dynamic layer]),导致五个直接痛点:
+原厂栈把整套定位/规划逻辑封装在 [OEM identifier]* 私有包里([OEM localization]、[OEM move_base]、[OEM global planner]、[OEM_ODWA_planner] 等),并配合私有 costmap 层([OEM tof layer] / [OEM narrow layer] / [OEM depthcamera layer] / [OEM dynamic layer]),导致五个直接痛点:
 
 ① 闭源黑盒 — 出问题无法审计,改不动,无法适配自己的业务逻辑。
 
@@ -125,11 +125,11 @@ ROS1 NOETIC · 移动机器人 · 逆向工程
 
 前 MS500 ([INTERNAL_IP_LASER_F]:6050)  ── /scan_raw_1  ─┐
 后 MS500 ([INTERNAL_IP_LASER_B]:6051)  ── /scan_raw_2  ─┤
-编码器 /dev/ttyUSB0           ── /odom_raw    ─┤── [OEM laser filter]/merger/EKF
+编码器 /dev/[OEM USB serial]           ── /odom_raw    ─┤── [OEM laser filter]/merger/EKF
 IMU (内置)                     ── /imu/data_raw ┤
 前深度相机 Orbbec [OEM_CAMERA_SN]  ── /camera_1/depth/points (15-30Hz)
 4 路超声/TOF (内置 MRNodelet) ── /sonars
-SBUS /dev/ttyACM0              ── /sbus (100Hz) ── /key_cmd_vel
+SBUS /dev/[OEM serial device]              ── /sbus (100Hz) ── /key_cmd_vel
 
 定位层 (V0.2/V0.3 替换):
 
@@ -251,7 +251,7 @@ status=3 (Goal reached) + odom >= 0.25 + amcl >= 0.20
 ├── CMakeLists.txt                 # 最小 catkin 安装规则
 ├── config/
 │   ├── v03_move_base_shadow.yaml       # DWA + navfn + costmap 配置(114 行)
-│   ├── [OEM identifier].lua             # 底盘端 Cartographer 2D bypass 配置
+│   ├── [OEM]_cartographer_bypass.lua             # 底盘端 Cartographer 2D bypass 配置
 │   └── v03_shadow_goals_5.json         # 多目标 shadow 测试
 └── scripts/
     ├── my_map_server.py                       # 自定义 map_server(75 行)
@@ -315,13 +315,13 @@ kill my_* 节点 → 清残留 → 重启 maxmal.launch → 等 /mobile_base_nod
 
 4.4 核心代码 3:v03_move_base_shadow.yaml(114 行,DWA 调优)
 
-base_global_planner: navfn/[OEM NavfnROS]              # 不用 [OEM global planner]
-base_local_planner: dwa_local_planner/DWAPlannerROS  # 不用 ODWA 全向 DWA
+base_global_planner: navfn/[OEM_NavfnROS]              # 不用 [OEM global planner]
+base_local_planner: dwa_local_planner/[OEM_DWA_planner]  # 不用 [OEM DWA] 全向 DWA
 recovery_behavior_enabled: false                 # 关掉 recovery
 oscillation_timeout: 0.0                         # P2 改回 0.0
 oscillation_distance: 0.2
 
-DWAPlannerROS:
+[OEM_DWA_planner]:
   max_vel_x: 0.05          # 与 bridge max_linear_x 对齐
   max_vel_trans: 0.05
   max_vel_theta: 0.10      # P1-1 从 0.25 降到 0.10
@@ -544,7 +544,7 @@ V0.5 路线图(从 下一步执行方案_V0.4-补完与V0.5路线图.md):
 
   • P3 V0.5 多次重复试验(≥10 次成功率统计)
 
-  • P4 V0.5 自动对接(保留原厂 [OEM identifier] 行为,纯调度层重构)
+  • P4 V0.5 自动对接(保留原厂 [OEM]_auto_dock 行为,纯调度层重构)
 
   • RViz 交互式目标发布
 
@@ -591,16 +591,16 @@ V0.5 路线图(从 下一步执行方案_V0.4-补完与V0.5路线图.md):
 /move_base ([OEM move_base])
   package: [OEM move_base]
   type:    [OEM move_base]
-  全局规划器: [OEM global planner]/[OEM NavfnROS]    ← 私有 plugin
-  局部规划器: [OEM local planner]/[OEM ODWA planner]  ← 私有 plugin
+  全局规划器: [OEM global planner]/[OEM_NavfnROS]    ← 私有 plugin
+  局部规划器: [OEM local planner]/[OEM_ODWA_planner]  ← 私有 plugin
 
 如果想改 max_vel_x,你有三种选择,但全都不爽:
 
-选择 1:改 .yaml 文件,重启节点 → 原厂 .yaml 在 /home/[OEM]/.[OEM config]/robot_param/nav_param/move_base_param/。改了 max_vel_x=0.15 → 0.10 后,原厂内部 transform 把它怎么变成最终轮速?不知道。
+选择 1:改 .yaml 文件,重启节点 → 原厂 .yaml 在 /home/[OEM]/[OEM_config_dir]/robot_param/nav_param/move_base_param/。改了 max_vel_x=0.15 → 0.10 后,原厂内部 transform 把它怎么变成最终轮速?不知道。
 
 选择 2:看原厂 C++ 源码 → /opt/ros/noetic/lib/[OEM move_base]/[OEM move_base] 是二进制 → /opt/ros/noetic/share/[OEM move_base]/ 只有 launch + yaml → 真正的逻辑在 .so 里,没有源码。
 
-选择 3:跑 rosnode info /move_base 看它动态加载了什么 plugin → 是能看到 pluginlib 列表,但 plugin 内部代码看不到 → odwa_planner 对全向底盘的特殊处理(holonomic_robot=true + 4 轮独立控制)怎么把 linear.x + linear.y + angular.z 转成 4 个轮速?完全黑盒。
+选择 3:跑 rosnode info /move_base 看它动态加载了什么 plugin → 是能看到 pluginlib 列表,但 plugin 内部代码看不到 → [OEM dwa planner] 对全向底盘的特殊处理(holonomic_robot=true + 4 轮独立控制)怎么把 linear.x + linear.y + angular.z 转成 4 个轮速?完全黑盒。
 
 1.2 业务含义
 
@@ -634,7 +634,7 @@ inflation_layer     # 障碍物膨胀
 
 它怎么卡死你(4 个具体问题):
 
-问题 1:你不能直接拿社区 costmap_2d 跑原厂 launch — [OEM tof layer] 是原厂自己写的 costmap_2d::Layer 子类,编译成 libwoosh_layers.so。
+问题 1:你不能直接拿社区 costmap_2d 跑原厂 launch — [OEM tof layer] 是原厂自己写的 costmap_2d::Layer 子类,编译成 lib[OEM]_layers.so。
 
 问题 2:开源 shadow move_base 必须把私有 layer 拿掉,换成等价开源实现或干脆不用。
 
@@ -788,7 +788,7 @@ B.2 5 大痛点一页式速查
 
 | 痛点 | 卡点 | 解决思路 |
 |---|---|---|
-| ① 闭源黑盒 | C++ 代码在 .so / libwoosh_layers.so 里,无源码 | 用社区 amcl + navfn + dwa + costmap_2d 替换 |
+| ① 闭源黑盒 | C++ 代码在 .so / lib[OEM]_layers.so 里,无源码 | 用社区 amcl + navfn + dwa + costmap_2d 替换 |
 | ② 私有插件 | [OEM tof layer] / [OEM narrow layer] / depthcamera / dynamic 4 层私有 plugin | 只用静态 + 障碍 + 膨胀 3 层开源 + 自写 safety_bridge 补偿 |
 | ③ 反光板依赖 | use_reflector=true,搬到新场地要重新贴板 | 改用纯激光 AMCL + 5000-18000 大量粒子 + estimate_initial_pose 自动估计 |
 | ④ 离线/部署困难 | 改一处 max_vel_x 要重启 maxmal.launch | my_ws 覆盖包 + 模块化脚本 + events.jsonl 审计日志 |
