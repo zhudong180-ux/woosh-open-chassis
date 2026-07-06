@@ -107,6 +107,7 @@ woosh-main/
 │   ├── research/                     ← 6 research papers (raw + curated)
 │   ├── business/                     ← six-section business brief (Word + MD)
 │   ├── audit-report/                 ← sanitized reverse-engineering audit (Word + MD)
+│   ├── lessons-learned/              ← 20-problem retrospective (Word + MD)
 │   └── reverse_engineering/
 │       └── [OEM]_chassis_software_architecture.md   ← sanitized
 ├── reference/
